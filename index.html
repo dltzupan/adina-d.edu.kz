@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЖШС «Шаңырақ-2 Балабақша» — Балабақша | Детский сад</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="kz-pattern-bg text-[#1b2a32]">
+  <!-- Верхняя национальная орнаментальная полоса -->
+  <div class="kz-ornament-bar w-full"></div>
+
+  <!-- ШАПКА САЙТА И ШИРОКОЕ МЕНЮ В ОДНУ СТРОКУ -->
+  <header class="sticky top-0 z-40 bg-[#fffdf8]/95 backdrop-blur-md border-b border-amber-400/35 shadow-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between h-16 lg:h-20 gap-2">
+        <!-- Логотип с иконкой замка «Шаңырақ-2» -->
+        <button
+          type="button"
+          onclick="triggerAitumarWow(event)"
+          class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none rounded-2xl p-1 transition hover:bg-amber-100/60"
+          title="ЖШС «Шаңырақ-2 Балабақша»"
+        >
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0f5c54] to-[#1a8a7e] flex items-center justify-center shadow-md border border-amber-400/70 anim-shanyrak2">
+            <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none">
+              <rect x="8" y="21" width="7" height="18" rx="1.5" fill="#fff8e7" stroke="#f7c948" stroke-width="1.2"/>
+              <path d="M7 21 L11.5 14 L16 21 Z" fill="#e86f52"/>
+              <rect x="33" y="21" width="7" height="18" rx="1.5" fill="#fff8e7" stroke="#f7c948" stroke-width="1.2"/>
+              <path d="M32 21 L36.5 14 L41 21 Z" fill="#e86f52"/>
+              <rect x="15" y="17" width="18" height="22" rx="2" fill="#fffdf7" stroke="#f7c948" stroke-width="1.4"/>
+              <path d="M14 17 L24 7 L34 17 Z" fill="#eab338"/>
+              <path d="M24 2.5 L26.5 5.5 L24 8.5 L21.5 5.5 Z" fill="#e86f52"/>
+              <path d="M20 39 V29 A4 4 0 0 1 28 29 V39 Z" fill="#0f5c54"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-1">
+              <span class="font-extrabold text-base sm:text-lg lg:text-xl tracking-tight text-[#0f5c54]">ЖШС</span>
+              <span class="font-extrabold text-base sm:text-lg lg:text-xl tracking-tight text-[#e86f52]">«Шаңырақ-2»</span>
+            </div>
+            <span class="hidden sm:block text-[11px] font-medium text-[#556773]" data-i18n="header_sub">Балабақша • Алматы</span>
+          </div>
+        </button>
+
+        <!-- Широкое однострочное меню для ПК (8 вкладок) -->
+        <nav aria-label="Басты мәзір" class="hidden xl:flex items-center justify-center gap-1 flex-1">
+          <a href="#about" class="px-2.5 py-2 rounded-xl text-[13px] font-semibold text-[#1b2a32] hover:bg-amber-100/80 hover:text-[#0f5c54] whitespace-nowrap transition" data-i18n="nav_about">Біз туралы</a>
+          <a href="#teachers" class="px-2.5 py-2 rounded-xl text-[13px] font-semibold text-[#1b2a32] hover:bg-amber-100/80 hover:text-[#0f5c54] whitespace-nowrap transition" data-i18n="nav_teachers">Педагогтер</a>
+          <a href="#groups" class="px-2.5 py-2 rounded-xl text-[13px] font-semibold text-[#1b2a32] hover:bg-amber-100/80 hover:text-[#0f5c54] whitespace-nowrap transition" data-i18n="nav_groups">Топтар</a>
+          <a href="#clubs" class="px-2.5 py-2 rounded-xl text-[13px] font-semibold text-[#1b2a32] hover:bg-amber-100/80 hover:text-[#0f5c54] whitespace-nowrap transition" data-i18n="nav_clubs">Үйірмелер</a>
+          <a href="#gallery" class="px-2.5 py-2 rounded-xl text-[13px] font-semibold text-[#1b2a32] hover:bg-amber-100/80 hover:text-[#0f5c54] whitespace-nowrap transition" data-i18n="nav_gallery">Фото</a>
+          <a href="#news" class="px-2.5 py-2 rounded-xl text-[13px] font-semibold text-[#1b2a32] hover:bg-amber-100/80 hover:text-[#0f5c54] whitespace-nowrap transition" data-i18n="nav_news">Жаңалықтар</a>
+          <button type="button" onclick="openDocumentsFlow()" class="px-2.5 py-2 rounded-xl text-[13px] font-semibold text-[#0f5c54] bg-amber-100/80 hover:bg-amber-200/80 whitespace-nowrap transition flex items-center gap-1">
+            <span>🔒</span>
+            <span data-i18n="nav_docs">Құжаттар</span>
+          </button>
+          <a href="#contacts" class="px-2.5 py-2 rounded-xl text-[13px] font-semibold text-[#1b2a32] hover:bg-amber-100/80 hover:text-[#0f5c54] whitespace-nowrap transition" data-i18n="nav_contacts">Байланыс</a>
+        </nav>
+
+        <!-- Переключатель языка ҚАЗ / РУС + WhatsApp + Бургер -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div class="inline-flex rounded-xl bg-amber-100/80 p-0.5 border border-amber-400/50" role="group">
+            <button type="button" id="btnLangKk" onclick="setLanguage('kk')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-[#0f5c54] text-white">ҚАЗ</button>
+            <button type="button" id="btnLangRu" onclick="setLanguage('ru')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition text-[#1b2a32] hover:text-[#0f5c54]">РУС</button>
+          </div>
+
+          <a href="https://wa.me/77750837600" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0f5c54] hover:bg-[#168378] text-white text-xs font-bold shadow-xs transition">
+            <span>💬</span>
+            <span>WhatsApp</span>
+          </a>
+
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Мәзірді ашу" class="xl:hidden p-2.5 rounded-xl bg-amber-100/80 text-[#0f5c54] hover:bg-amber-200 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Мобильное выпадающее меню -->
+    <div id="mobileMenu" class="hidden xl:hidden border-t border-amber-300/50 bg-[#fffdf8] px-4 py-3 space-y-1.5 shadow-lg">
+      <a href="#about" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl font-semibold text-sm hover:bg-amber-100" data-i18n="nav_about">Біз туралы</a>
+      <a href="#teachers" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl font-semibold text-sm hover:bg-amber-100" data-i18n="nav_teachers">Педагогтер</a>
+      <a href="#groups" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl font-semibold text-sm hover:bg-amber-100" data-i18n="nav_groups">Топтар</a>
+      <a href="#clubs" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl font-semibold text-sm hover:bg-amber-100" data-i18n="nav_clubs">Үйірмелер</a>
+      <a href="#gallery" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl font-semibold text-sm hover:bg-amber-100" data-i18n="nav_gallery">Фото</a>
+      <a href="#news" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl font-semibold text-sm hover:bg-amber-100" data-i18n="nav_news">Жаңалықтар</a>
+      <button type="button" onclick="closeMobileMenu(); openDocumentsFlow();" class="w-full text-left px-3.5 py-2.5 rounded-xl font-semibold text-sm bg-amber-100/80 text-[#0f5c54]">
+        🔒 <span data-i18n="nav_docs">Құжаттар</span>
+      </button>
+      <a href="#contacts" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl font-semibold text-sm hover:bg-amber-100" data-i18n="nav_contacts">Байланыс</a>
+    </div>
+  </header>
+
+  <!-- ГЛАВНЫЙ ЭКРАН (HERO) СО СКАЗОЧНЫМ ЗАМКОМ СТРОГО ПО ЦЕНТРУ И ДЕТЬМИ -->
+  <section class="relative py-10 sm:py-14 lg:py-16 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Текстовый оффер слева -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/90 border border-amber-400/60 text-xs sm:text-sm font-bold text-[#0f5c54]">
+            <span>✨</span>
+            <span data-i18n="hero_badge">Алматы қ., Шанырак-2 • Рахимова 67</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1b2a32] leading-[1.15]">
+            <span class="text-[#0f5c54]">Шаңырақ-2</span> <span class="text-[#e86f52]">kids</span> —
+            <span data-i18n="hero_title">бақытты балалық шақ мекені</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#556773] leading-relaxed" data-i18n="hero_desc">
+            «Шаңырақ-2» — әр бүлдіршінге арналған мейірім, қауіпсіздік пен жарқын болашақ тұмары. Заманауи дамыту әдістемесі мен ұлттық тәрбиені ұштастыра отырып, балаңыздың қабілетін ашамыз.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#contacts" class="px-6 py-3.5 rounded-2xl bg-[#0f5c54] hover:bg-[#168378] text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-900/15 transition">
+              <span data-i18n="hero_cta_enroll">Балабақшаға жазылу</span>
+            </a>
+            <a href="https://wa.me/77750837600" target="_blank" rel="noopener" class="px-5 py-3.5 rounded-2xl bg-white hover:bg-amber-50 text-[#0f5c54] font-bold text-sm sm:text-base kz-frame transition flex items-center gap-2">
+              <span>📱</span>
+              <span>+7 775 083 76 00</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 pt-3">
+            <div class="bg-white/90 rounded-2xl p-3.5 kz-frame text-center">
+              <div class="text-xl sm:text-2xl font-extrabold text-[#0f5c54]">37</div>
+              <div class="text-xs font-medium text-[#556773]" data-i18n="stat_capacity">Жобалық қуаты</div>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-3.5 kz-frame text-center">
+              <div class="text-xl sm:text-2xl font-extrabold text-[#e86f52]">3–6</div>
+              <div class="text-xs font-medium text-[#556773]" data-i18n="stat_age">Жас аралығы</div>
+            </div>
+            <div class="bg-white/90 rounded-2xl p-3.5 kz-frame text-center">
+              <div class="text-xl sm:text-2xl font-extrabold text-[#d99b26]">ҚАЗАҚ</div>
+              <div class="text-xs font-medium text-[#556773]" data-i18n="stat_lang">Тілдік орта</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Логотип Шаңырақ-2 (из фирменного изображения) -->
+        <div class="lg:col-span-6 relative flex items-center justify-center py-4 sm:py-6">
+          <div class="relative w-full max-w-[380px] sm:max-w-[420px] mx-auto">
+            <!-- Мягкое свечение под логотипом -->
+            <div class="absolute inset-0 -m-4 rounded-full bg-gradient-to-br from-amber-200/40 via-teal-100/50 to-sky-100/40 blur-2xl pointer-events-none"></div>
+            
+            <!-- Сам логотип -->
+            <img
+              src="img/logo.jpg"
+              alt="Шаңырақ-2 Балабақша"
+              class="relative z-10 w-full aspect-square object-cover rounded-full shadow-xl border-[5px] border-white ring-4 ring-amber-300/50 select-none"
+              draggable="false"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Разделитель с орнаментом -->
+  <div class="kz-ornament-bar w-full opacity-85"></div>
+
+  <!-- 1. О НАС (БІЗ ТУРАЛЫ) -->
+  <section id="about" class="py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#e86f52]" data-i18n="sec_about_tag">Біз туралы</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b2a32] mt-1" data-i18n="sec_about_title">Тәрбие мен қамқорлыққа толы орта</h2>
+        <p class="text-[#556773] mt-3 text-sm sm:text-base leading-relaxed" data-i18n="sec_about_desc">
+          «Шаңырақ-2» балабақшасы (ТОО «Шаңырақ-2 Балабақша» • БИН 201240012699). Алматы қаласы, Алатау ауданы, мкр. Шанырак-2, ул. Рахимова 67 мекенжайында орналасқан. Біз әр балаға мейірім, қауіпсіздік және ұлттық тәрбие береміз.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl p-6 kz-frame">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#0f5c54] flex items-center justify-center text-2xl mb-4">🛡️</div>
+          <h3 class="font-bold text-lg text-[#1b2a32] mb-1.5" data-i18n="feat1_t">Қауіпсіздік және тәртіп</h3>
+          <p class="text-sm text-[#556773] leading-relaxed" data-i18n="feat1_d">Санитарлық талаптарға сай үй-жайлар, бейнебақылау және тәжірибелі қызметкерлердің тұрақты қадағалауы.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 kz-frame">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-[#9a6500] flex items-center justify-center text-2xl mb-4">🎨</div>
+          <h3 class="font-bold text-lg text-[#1b2a32] mb-1.5" data-i18n="feat2_t">Ұлттық өрнек & заман</h3>
+          <p class="text-sm text-[#556773] leading-relaxed" data-i18n="feat2_d">Қазақ халқының салт-дәстүрі мен ертегілерін заманауи ойын әдістерімен үйлестіретін бағдарлама.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 kz-frame">
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 text-[#e86f52] flex items-center justify-center text-2xl mb-4">🥣</div>
+          <h3 class="font-bold text-lg text-[#1b2a32] mb-1.5" data-i18n="feat3_t">Теңгерімді тамақтану</h3>
+          <p class="text-sm text-[#556773] leading-relaxed" data-i18n="feat3_d">Күніне 4–5 мезгіл жаңа әрі дәмді тағамдар, балалар ағзасына пайдалы мәзір.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 kz-frame">
+          <div class="w-12 h-12 rounded-2xl bg-teal-100 text-[#0f5c54] flex items-center justify-center text-2xl mb-4">🌱</div>
+          <h3 class="font-bold text-lg text-[#1b2a32] mb-1.5" data-i18n="feat4_t">Шағын топтар</h3>
+          <p class="text-sm text-[#556773] leading-relaxed" data-i18n="feat4_d">Әр балаға жеке көңіл бөлуге мүмкіндік беретін жылы әрі жайлы топтық атмосфера.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ПЕДАГОГИ (ПЕДАГОГТЕР) -->
+  <section id="teachers" class="py-14 sm:py-16 bg-white/70 border-y border-amber-400/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#e86f52]" data-i18n="sec_teachers_tag">Педагогтер</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b2a32] mt-1" data-i18n="sec_teachers_title">Біздің педагогтер мен мамандар</h2>
+          <p class="text-sm text-[#556773] mt-1.5" data-i18n="sec_teachers_sub">Біздің тәжірибелі педагогтер мен мамандар.</p>
+        </div>
+      </div>
+
+      <div id="teachersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Предзаполненные карточки педагогов (рендерятся сразу и обновляются из JS) -->
+        <div class="bg-white rounded-3xl p-5 kz-frame text-center">
+          <div class="w-24 h-24 mx-auto rounded-full bg-emerald-100 border-2 border-amber-400 flex items-center justify-center text-4xl mb-4">👩‍🏫</div>
+          <h3 class="font-extrabold text-lg text-[#1b2a32]">Нургалиева Айнур Жабалиевна</h3>
+          <p class="text-xs font-bold text-[#0f5c54] mt-1">Меңгеруші / Заведующая</p>
+          <p class="text-xs text-[#556773] mt-2">Педагогикалық өтілі: 12 жыл</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 kz-frame text-center">
+          <div class="w-24 h-24 mx-auto rounded-full bg-amber-100 border-2 border-amber-400 flex items-center justify-center text-4xl mb-4">🌸</div>
+          <h3 class="font-extrabold text-lg text-[#1b2a32]">*****</h3>
+          <p class="text-xs font-bold text-[#0f5c54] mt-1">Жоғары санатты тәрбиеші</p>
+          <p class="text-xs text-[#556773] mt-2">Педагогикалық өтілі: 8 жыл</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 kz-frame text-center">
+          <div class="w-24 h-24 mx-auto rounded-full bg-orange-100 border-2 border-amber-400 flex items-center justify-center text-4xl mb-4">🌼</div>
+          <h3 class="font-extrabold text-lg text-[#1b2a32]">*****</h3>
+          <p class="text-xs font-bold text-[#0f5c54] mt-1">Тәрбиеші-логопед</p>
+          <p class="text-xs text-[#556773] mt-2">Педагогикалық өтілі: 6 жыл</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 kz-frame text-center">
+          <div class="w-24 h-24 mx-auto rounded-full bg-teal-100 border-2 border-amber-400 flex items-center justify-center text-4xl mb-4">🎵</div>
+          <h3 class="font-extrabold text-lg text-[#1b2a32]">*****</h3>
+          <p class="text-xs font-bold text-[#0f5c54] mt-1">Музыка жетекшісі</p>
+          <p class="text-xs text-[#556773] mt-2">Педагогикалық өтілі: 7 жыл</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ГРУППЫ (ТОПТАР) -->
+  <section id="groups" class="py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#e86f52]" data-i18n="sec_groups_tag">Топтар</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b2a32] mt-1" data-i18n="sec_groups_title">Жас ерекшелігіне қарай топтар</h2>
+          <p class="text-sm text-[#556773] mt-1.5" data-i18n="sec_groups_sub">Жас ерекшелігіне қарай ыңғайлы топтар.</p>
+        </div>
+      </div>
+
+      <div id="groupsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-6 kz-frame flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-[#8a5a00] text-xs font-extrabold mb-3">1.5 – 3 жас</span>
+            <h3 class="text-xl font-extrabold text-[#0f5c54] mb-2">«Балапан» кіші тобы</h3>
+            <p class="text-sm text-[#556773] leading-relaxed">Балабақшаға жұмсақ бейімделу, ұсақ моториканы дамыту, сөйлеу тілін қалыптастыру және ойын арқылы танымдық сабақтар.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-amber-200/70 text-xs font-bold text-[#1b2a32]">⏰ 08:00 – 18:30 • 15–18 бала</div>
+        </div>
+        <div class="bg-white rounded-3xl p-6 kz-frame flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-[#0f5c54] text-xs font-extrabold mb-3">3 – 4 жас</span>
+            <h3 class="text-xl font-extrabold text-[#0f5c54] mb-2">«Балдәурен» ортаңғы тобы</h3>
+            <p class="text-sm text-[#556773] leading-relaxed">Шығармашылық қабілеттерді ашу, ертегілер әлемі, логикалық ойындар, музыка және қазақша-орысша сөйлеу мәдениеті.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-amber-200/70 text-xs font-bold text-[#1b2a32]">⏰ 08:00 – 18:30 • 18–20 бала</div>
+        </div>
+        <div class="bg-white rounded-3xl p-6 kz-frame flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-orange-100 text-[#e86f52] text-xs font-extrabold mb-3">5 – 6 жас</span>
+            <h3 class="text-xl font-extrabold text-[#0f5c54] mb-2">«Болашақ» мектепалды тобы</h3>
+            <p class="text-sm text-[#556773] leading-relaxed">Мектепке кешенді дайындық: сауат ашу, қарапайым математика, ағылшын тілі негіздері және зейін мен есте сақтауды дамыту.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-amber-200/70 text-xs font-bold text-[#1b2a32]">⏰ 08:00 – 18:30 • 18–20 бала</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. КРУЖКИ (ҮЙІРМЕЛЕР) -->
+  <section id="clubs" class="py-14 sm:py-16 bg-white/70 border-y border-amber-400/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#e86f52]" data-i18n="sec_clubs_tag">Үйірмелер</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b2a32] mt-1" data-i18n="sec_clubs_title">Қосымша дамыту үйірмелері</h2>
+        <p class="text-sm sm:text-base text-[#556773] mt-2" data-i18n="sec_clubs_sub">Шығармашылық, тіл дамыту және қимыл-қозғалыс сабақтары баланың жан-жақты өсуіне көмектеседі.</p>
+      </div>
+
+      <div id="clubsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-3xl p-6 kz-frame">
+          <div class="text-3xl mb-3">🎶</div>
+          <h3 class="font-extrabold text-lg text-[#1b2a32] mb-1.5">Домбыра және вокал</h3>
+          <p class="text-sm text-[#556773]">Ұлттық аспаптармен танысу, ырғақ сезімін және музыкалық есту қабілетін дамыту.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 kz-frame">
+          <div class="text-3xl mb-3">🇬🇧</div>
+          <h3 class="font-extrabold text-lg text-[#1b2a32] mb-1.5">Ағылшын тілі</h3>
+          <p class="text-sm text-[#556773]">Ойын, ән және суретті карточкалар арқылы алғашқы ағылшын сөздерін меңгеру.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 kz-frame">
+          <div class="text-3xl mb-3">🧠</div>
+          <h3 class="font-extrabold text-lg text-[#1b2a32] mb-1.5">Логика және менталды арифметика</h3>
+          <p class="text-sm text-[#556773]">Ойлау жылдамдығын, зейін мен есте сақтау қабілетін дамытатын қызықты жаттығулар.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 kz-frame">
+          <div class="text-3xl mb-3">💃</div>
+          <h3 class="font-extrabold text-lg text-[#1b2a32] mb-1.5">Хореография және гимнастика</h3>
+          <p class="text-sm text-[#556773]">Ұлттық және заманауи би қимылдары, дене бітімінің дұрыс қалыптасуы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ФОТОГАЛЕРЕЯ (ФОТО) -->
+  <section id="gallery" class="py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#e86f52]" data-i18n="sec_gallery_tag">Фото</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b2a32] mt-1" data-i18n="sec_gallery_title">Балабақша өмірінен сәттер</h2>
+          <p class="text-sm text-[#556773] mt-1.5" data-i18n="sec_gallery_sub">Балабақша өмірінен жарқын сәттер.</p>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 6. НОВОСТИ (ЖАҢАЛЫҚТАР) -->
+  <section id="news" class="py-14 sm:py-16 bg-white/70 border-y border-amber-400/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#e86f52]" data-i18n="sec_news_tag">Жаңалықтар</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b2a32] mt-1" data-i18n="sec_news_title">Хабарландырулар мен іс-шаралар</h2>
+        </div>
+      </div>
+
+      <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 7. ДОКУМЕНТЫ (ҚҰЖАТТАР — ЗАКРЫТО ПАРОЛЕМ 87750837600) -->
+  <section id="documents" class="py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#e86f52]" data-i18n="sec_docs_tag">Құжаттар</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b2a32] mt-1" data-i18n="sec_docs_title">Ресми құжаттар мен деректемелер</h2>
+      </div>
+
+      <!-- Карточка ввода пароля -->
+      <div id="docsLockCard" class="bg-white rounded-3xl p-6 sm:p-10 kz-frame max-w-xl mx-auto text-center">
+        <div class="w-16 h-16 rounded-2xl bg-amber-100 text-[#9a6500] flex items-center justify-center text-3xl mx-auto mb-4">🔐</div>
+        <h3 class="text-xl font-extrabold text-[#1b2a32]" data-i18n="docs_lock_title">Бөлім құпия сөзбен қорғалған</h3>
+        <p class="text-sm text-[#556773] mt-2 mb-6" data-i18n="docs_lock_desc">
+          Заңды деректемелерді, тіркеу анықтамасын және жүктелген құжаттарды көру үшін құпия сөзді енгізіңіз.
+        </p>
+
+        <form onsubmit="unlockDocumentsInline(event)" class="space-y-3 max-w-sm mx-auto">
+          <input
+            type="password"
+            id="inlineDocPassword"
+            required
+            placeholder="*****"
+            class="w-full px-4 py-3 rounded-xl border border-amber-400/60 focus:outline-none focus:ring-2 focus:ring-[#0f5c54] text-center font-semibold tracking-wider"
+          />
+          <p id="inlineDocError" class="hidden text-xs font-semibold text-red-600" data-i18n="wrong_password">
+            Құпия сөз қате! Қайта тексеріңіз.
+          </p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#0f5c54] hover:bg-[#168378] text-white font-bold transition shadow-md" data-i18n="unlock_btn">
+            Ашу
+          </button>
+        </form>
+      </div>
+
+      <!-- Открытый контент раздела «Документы» -->
+      <div id="docsUnlockedContent" class="hidden space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-emerald-900/5 border border-emerald-700/20 rounded-2xl p-4">
+          <div class="flex items-center gap-2 text-sm font-bold text-[#0f5c54]">
+            <span>✅</span>
+            <span data-i18n="docs_unlocked_badge">Қолжетімділік ашылды — ТОО «Шаңырақ-2 Балабақша» детский садик «Шаңырақ-2»</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="lockDocuments()" class="px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-xs font-bold text-[#556773] hover:bg-amber-50 transition">
+              🔒 <span data-i18n="lock_again_btn">Жабу</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Официальные реквизиты и сведения -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 kz-frame">
+          <h3 class="text-xl font-extrabold text-[#0f5c54] mb-5 pb-3 border-b border-amber-200" data-i18n="legal_card_title">
+            Заңды тұлғаның ресми мәліметтері мен деректемелері
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-2xl bg-[#fffdf8] border border-amber-200/70">
+              <div class="text-xs font-bold text-[#556773] uppercase" data-i18n="lbl_full_name">Толық атауы / Полное наименование</div>
+              <div class="font-extrabold text-[#1b2a32] mt-1">ТОО «Шаңырақ-2 Балабақша» детский садик «Шаңырақ-2»</div>
+              <div class="text-xs text-[#556773] mt-0.5">Товарищество с ограниченной ответственностью «Шаңырақ-2»</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#fffdf8] border border-amber-200/70">
+              <div class="text-xs font-bold text-[#556773] uppercase">БИН / Қуаттылығы</div>
+              <div class="font-extrabold text-[#1b2a32] mt-1">БИН: 201240012699</div>
+              <div class="text-xs text-[#0f5c54] font-semibold mt-0.5" data-i18n="lbl_cap_val">Жобалық қуаты — 55 бала / Проектная мощность — 55 детей</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#fffdf8] border border-amber-200/70">
+              <div class="text-xs font-bold text-[#556773] uppercase" data-i18n="lbl_head">Басшысы / Руководитель</div>
+              <div class="font-bold text-[#1b2a32] mt-1">Нургалиева Айнур Жабалиевна</div>
+              <div class="text-xs text-[#556773] mt-0.5" data-i18n="lbl_notif">Хабарлама № KZ26RVK00041341 (17.10.2022)</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#fffdf8] border border-amber-200/70">
+              <div class="text-xs font-bold text-[#556773] uppercase" data-i18n="lbl_bank">Банктік деректемелер / Реквизиты</div>
+              <div class="font-bold text-[#1b2a32] mt-1">ИИК: KZ8496502F0012945216</div>
+              <div class="text-xs text-[#556773] mt-0.5">Филиал АО «ForteBank» в г. Алматы • БИК IRTYKZKA</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#fffdf8] border border-amber-200/70 md:col-span-2">
+              <div class="text-xs font-bold text-[#556773] uppercase" data-i18n="lbl_addr">Мекенжайы / Адрес</div>
+              <div class="font-bold text-[#1b2a32] mt-1">
+                Казахстан, город Алматы, Алатауский район, Микрорайон Шанырак-2, улица Рахимова, дом 67, почтовый индекс 050065
+              </div>
+              <div class="text-xs text-[#556773] mt-1">
+                WhatsApp / Тел: +77750837600 
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Список документов -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 kz-frame">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-xl font-extrabold text-[#1b2a32]" data-i18n="files_list_title">Құжаттар файлдары (PDF, DOCX, суреттер)</h3>
+              <p class="text-xs sm:text-sm text-[#556773]" data-i18n="files_list_sub">
+                PDF, ZIP файлдарын doc/ қалтасына салыңыз. Тізім — js/app.js (documents).
+              </p>
+            </div>
+          </div>
+          <div id="documentsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. КОНТАКТЫ (БАЙЛАНЫС) И ФОРМА ОБРАТНОЙ СВЯЗИ В WHATSAPP -->
+  <section id="contacts" class="py-14 sm:py-16 bg-white/75 border-t border-amber-400/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#e86f52]" data-i18n="sec_contacts_tag">Байланыс</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b2a32] mt-1" data-i18n="sec_contacts_title">Бізбен байланысыңыз</h2>
+        <p class="text-sm sm:text-base text-[#556773] mt-2" data-i18n="sec_contacts_sub">
+          Өтінім қалдырыңыз — хабарлама бірден WhatsApp арқылы +77750837600 нөміріне дайындалып жіберіледі.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Контактные данные и карта -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-3xl p-6 kz-frame space-y-4">
+            <div>
+              <div class="text-xs font-bold text-[#556773] uppercase" data-i18n="c_address_lbl">Мекенжайымыз</div>
+              <p class="font-bold text-[#1b2a32] mt-1 text-sm sm:text-base">
+                Казахстан, город Алматы, Алатауский район, Микрорайон Шанырак-2, улица Рахимова, дом 67, почтовый индекс 050065
+              </p>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold text-[#556773] uppercase" data-i18n="c_phone_lbl">Телефон және WhatsApp</div>
+              <a href="https://wa.me/77750837600" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-1 text-lg font-extrabold text-[#0f5c54] hover:underline">
+                <span>📱</span>
+                <span>+77750837600</span>
+              </a>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold text-[#556773] uppercase" data-i18n="c_org_lbl">Мекеме</div>
+              <p class="text-sm font-semibold text-[#1b2a32] mt-1">ТОО «Шаңырақ-2 Балабақша» детский садик «Шаңырақ-2»</p>
+              <p class="text-xs text-[#556773] mt-0.5">—</p>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <a href="tel:+77750837600" class="flex-1 min-w-[130px] py-2.5 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#7a4e00] font-bold text-xs sm:text-sm text-center transition">
+                📞 <span data-i18n="call_btn">Қоңырау шалу</span>
+              </a>
+              <a href="https://wa.me/77750837600" target="_blank" rel="noopener" class="flex-1 min-w-[130px] py-2.5 px-4 rounded-xl bg-[#25D366] hover:brightness-105 text-white font-bold text-xs sm:text-sm text-center transition shadow-sm">
+                💬 WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-3xl overflow-hidden kz-frame bg-white h-60">
+            <iframe
+              title="Шаңырақ-2 карта"
+              src="https://maps.google.com/maps?q=43.293125,76.852527&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Форма обратной связи в WhatsApp -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 kz-frame">
+            <h3 class="text-xl font-extrabold text-[#1b2a32] mb-1" data-i18n="form_title">Кері байланыс формасы (WhatsApp)</h3>
+            <p class="text-xs sm:text-sm text-[#556773] mb-6" data-i18n="form_sub">
+              Деректерді толтырыңыз — WhatsApp терезесі +77750837600 нөміріне дайын мәтінмен ашылады.
+            </p>
+
+            <form id="whatsappForm" onsubmit="submitWhatsAppForm(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#1b2a32] mb-1.5" data-i18n="lbl_parent_name">Ата-ананың аты-жөні *</label>
+                  <input type="text" id="waName" required placeholder="Айгүл / Айгуль" class="w-full px-4 py-3 rounded-xl border border-amber-300/80 focus:outline-none focus:ring-2 focus:ring-[#0f5c54] text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#1b2a32] mb-1.5" data-i18n="lbl_parent_phone">Телефон нөмірі *</label>
+                  <input type="tel" id="waPhone" required placeholder="+7 777 000 00 00" class="w-full px-4 py-3 rounded-xl border border-amber-300/80 focus:outline-none focus:ring-2 focus:ring-[#0f5c54] text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#1b2a32] mb-1.5" data-i18n="lbl_child_age">Баланың жасы</label>
+                  <input type="text" id="waAge" placeholder="3 жас / 3 года" class="w-full px-4 py-3 rounded-xl border border-amber-300/80 focus:outline-none focus:ring-2 focus:ring-[#0f5c54] text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#1b2a32] mb-1.5" data-i18n="lbl_topic">Мақсаты</label>
+                  <select id="waTopic" class="w-full px-4 py-3 rounded-xl border border-amber-300/80 focus:outline-none focus:ring-2 focus:ring-[#0f5c54] text-sm bg-white">
+                    <option value="enroll" data-i18n="opt_enroll">Топқа жазылу</option>
+                    <option value="tour" data-i18n="opt_tour">Балабақшаны көру (экскурсия)</option>
+                    <option value="club" data-i18n="opt_club">Үйірмелер туралы сұрақ</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#1b2a32] mb-1.5" data-i18n="lbl_comment">Түсініктеме / Сұрақ</label>
+                <textarea id="waComment" rows="3" placeholder="Қазақ тобына жазылғымыз келеді..." class="w-full px-4 py-3 rounded-xl border border-amber-300/80 focus:outline-none focus:ring-2 focus:ring-[#0f5c54] text-sm"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl bg-[#0f5c54] hover:bg-[#168378] text-white font-bold shadow-md transition flex items-center justify-center gap-2">
+                  <span>💬</span>
+                  <span data-i18n="send_wa_btn">WhatsApp-қа жіберу (+77750837600)</span>
+                </button>
+                <button type="button" onclick="copyWhatsAppPreview()" class="py-3.5 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#8a5a00] font-bold text-sm transition">
+                  📋 <span data-i18n="copy_text_btn">Мәтінді көшіру</span>
+                </button>
+              </div>
+
+              <div id="waFeedbackBox" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-[#0f5c54] font-medium"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer class="bg-[#0f5c54] text-white pt-10 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/15">
+        <div>
+          <div class="text-xl font-extrabold flex items-center gap-2">
+            <span>🏰</span>
+            <span>Шаңырақ-2 <span class="text-[#f7c948]">kids</span></span>
+          </div>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-1">
+            ТОО «Шаңырақ-2 Балабақша» детский садик «Шаңырақ-2» • БИН 201240012699
+          </p>
+          <p class="text-xs text-emerald-200/90 mt-1">
+            Казахстан, город Алматы, Алатауский район, Микрорайон Шанырак-2, улица Рахимова, дом 67, почтовый индекс 050065
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold">
+          <a href="https://wa.me/77750837600" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#f7c948] text-[#1b2a32] font-bold hover:brightness-105 transition">
+            WhatsApp: +77750837600
+          </a>
+          <button type="button" onclick="openDocumentsFlow()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition">
+            🔒 <span data-i18n="nav_docs">Құжаттар</span>
+          </button>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-emerald-200/80 gap-2">
+        <span>© <span id="yearNow">2026</span> «Шаңырақ-2» — ТОО «Шаңырақ-2 Балабақша».</span>
+        <span data-i18n="footer_note">Қазақстан Республикасы, Алматы қ.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПАРОЛЯ ДЛЯ РАЗДЕЛА «ДОКУМЕНТЫ» -->
+  <div id="docPasswordModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 kz-frame relative">
+      <button type="button" onclick="closeDocPasswordModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-100 text-[#1b2a32] font-bold hover:bg-amber-200 transition">✕</button>
+      <div class="text-3xl mb-2">🔐</div>
+      <h3 class="text-xl font-extrabold text-[#1b2a32]" data-i18n="docs_lock_title">Бөлім құпия сөзбен қорғалған</h3>
+      <p class="text-xs sm:text-sm text-[#556773] mt-1.5 mb-4" data-i18n="docs_modal_hint">
+        «Құжаттар» бөліміне өту үшін құпия сөзді енгізіңіз:
+      </p>
+      <form onsubmit="unlockDocumentsFromModal(event)" class="space-y-3">
+        <input type="password" id="modalDocPassword" required placeholder="*****" class="w-full px-4 py-3 rounded-xl border border-amber-400 focus:outline-none focus:ring-2 focus:ring-[#0f5c54] font-semibold" />
+        <p id="modalDocError" class="hidden text-xs font-semibold text-red-600" data-i18n="wrong_password">Құпия сөз қате! Қайта тексеріңіз.</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#0f5c54] hover:bg-[#168378] text-white font-bold transition" data-i18n="unlock_btn">Ашу</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА ДОКУМЕНТА / ФОТО -->
+  <div id="docPreviewModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden kz-frame">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-amber-200 bg-[#fffdf8]">
+        <h4 id="docPreviewTitle" class="font-extrabold text-[#1b2a32] truncate pr-4">Документ</h4>
+        <button type="button" onclick="closeDocPreviewModal()" class="w-9 h-9 rounded-full bg-amber-100 hover:bg-amber-200 font-bold shrink-0">✕</button>
+      </div>
+      <div id="docPreviewBody" class="p-6 overflow-y-auto flex-1 text-sm text-[#1b2a32]"></div>
+    </div>
+  </div>
+
+  
+  <script src="js/app.js"></script>
+</body>
+</html>
