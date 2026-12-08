@@ -1,0 +1,1 @@
+# adina-d.edu.kz
